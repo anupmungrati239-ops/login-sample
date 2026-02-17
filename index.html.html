@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🚀 AUTO-SAVE LOGIN 🚀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            perspective: 1000px;
+        }
+
+        .box {
+            width: 350px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform-style: preserve-3d;
+            animation: float 3s ease-in-out infinite;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(2deg); }
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .input-group {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            background: transparent;
+        }
+
+        input:focus {
+            border-bottom-color: #f5576c;
+            transform: scale(1.05);
+        }
+
+        input:focus ~ label,
+        input:valid ~ label {
+            top: -20px;
+            font-size: 12px;
+            color: #f5576c;
+        }
+
+        label {
+            position: absolute;
+            left: 0;
+            top: 10px;
+            color: #999;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+
+        .glow-button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #03a9f4, #f441a5, #ffeb3b, #03a9f4);
+            background-size: 300%;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            animation: glowing 8s linear infinite;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .glow-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .glow-button:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes glowing {
+            0% { background-position: 0%; }
+            100% { background-position: 400%; }
+        }
+
+        .users-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px;
+            border-radius: 25px;
+            font-size: 12px;
+            margin: 10px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .message {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Hidden Show Button - Secret Click Area */
+        .secret-show {
+            width: 50px;
+            height: 20px;
+            background: transparent;
+            margin: 5px auto;
+            cursor: pointer;
+            opacity: 0.1;
+            transition: 0.3s;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .secret-show:hover {
+            opacity: 0.5;
+            background: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .small-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .small-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .fire {
+            font-size: 40px;
+            animation: fire 1s ease infinite;
+        }
+
+        @keyframes fire {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); text-shadow: 0 0 20px orange; }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: red;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .user-list {
+            max-height: 150px;
+            overflow-y: auto;
+            margin: 10px 0;
+            padding: 5px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .user-item {
+            padding: 3px;
+            border-bottom: 1px dashed #ccc;
+            cursor: pointer;
+        }
+
+        .user-item:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <div class="fire">⚡</div>
+            <h1>AUTO-SAVE LOGIN</h1>
+            <div class="subtitle">🔥 MULTI-USER SYSTEM 🔥</div>
+            
+            <div class="input-group">
+                <input type="text" id="user" required autocomplete="off">
+                <label>🌟 USERNAME</label>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="pass" required autocomplete="off">
+                <label>🔐 PASSWORD</label>
+            </div>
+
+            <div class="users-badge" id="userCount">
+                👥 0 registered users 👥
+            </div>
+
+            <!-- Hidden Show Button (small and transparent) -->
+            <div class="secret-show" onclick="toggleUserList()" title="Secret click area">
+                👁️
+            </div>
+
+            <!-- User List (hidden by default) -->
+            <div id="userList" style="display: none;" class="user-list"></div>
+
+            <button class="glow-button" onclick="login()">🚀 LOGIN</button>
+            
+            <div style="margin-top: 10px;">
+                <button class="small-btn" onclick="clearAll()">🗑️ CLEAR ALL</button>
+            </div>
+
+            <div id="msg" class="message"></div>
+            <div id="savedMsg"></div>
+
+            <marquee behavior="alternate" style="margin-top: 20px; color: #666; font-size: 12px;">
+                ⭐ CREDENTIALS AUTO-SAVE! MULTIPLE USERS SUPPORTED! ⭐
+            </marquee>
+        </div>
+    </div>
+
+    <script>
+        // Load users from localStorage
+        let users = JSON.parse(localStorage.getItem('multiUsers')) || [];
+
+        function updateDisplay() {
+            document.getElementById('userCount').innerHTML = `👥 ${users.length} registered users 👥`;
+            
+            // Auto-fill dropdown if exists
+            let userListDiv = document.getElementById('userList');
+            if(users.length > 0) {
+                let html = "<small>Click to auto-fill:</small>";
+                users.forEach((user, index) => {
+                    html += `<div class='user-item' onclick='fillUser(${index})'>👤 ${user.user} | 🔑 ${user.pass}</div>`;
+                });
+                userListDiv.innerHTML = html;
+            } else {
+                userListDiv.innerHTML = "<small>No saved users</small>";
+            }
+        }
+
+        function toggleUserList() {
+            let list = document.getElementById('userList');
+            if(list.style.display === 'none') {
+                list.style.display = 'block';
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    list.style.display = 'none';
+                }, 5000);
+            } else {
+                list.style.display = 'none';
+            }
+        }
+
+        function fillUser(index) {
+            if(users[index]) {
+                document.getElementById('user').value = users[index].user;
+                document.getElementById('pass').value = users[index].pass;
+                document.getElementById('userList').style.display = 'none';
+                document.getElementById('savedMsg').innerHTML = "✅ User loaded!";
+            }
+        }
+
+        function createConfetti() {
+            for(let i = 0; i < 50; i++) {
+                let confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.animationDuration = Math.random() * 2 + 1 + 's';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function autoSave() {
+            let u = document.getElementById('user').value;
+            let p = document.getElementById('pass').value;
+            
+            if(u && p) {
+                // Check if user already exists
+                let exists = users.some(user => user.user === u && user.pass === p);
+                
+                if(!exists) {
+                    users.push({user: u, pass: p});
+                    localStorage.setItem('multiUsers', JSON.stringify(users));
+                    updateDisplay();
+                    
+                    // Subtle save notification
+                    document.getElementById('savedMsg').innerHTML = "💾 Auto-saved!";
+                    setTimeout(() => {
+                        document.getElementById('savedMsg').innerHTML = "";
+                    }, 2000);
+                }
+            }
+        }
+
+        function login() {
+            let u = document.getElementById('user').value;
+            let p = document.getElementById('pass').value;
+            let msg = document.getElementById('msg');
+            
+            // Auto-save on login attempt
+            autoSave();
+            
+            // Check if user exists in saved list OR use default admin
+            let validUser = users.some(user => user.user === u && user.pass === p);
+            
+            if((u === "admin" && p === "1234") || validUser) {
+                msg.innerHTML = "✅🎉✨ LOGIN SUCCESSFUL! ✨🎉✅<br>🎁 WELCOME " + u.toUpperCase() + "! 🎁";
+                msg.style.background = "linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)";
+                msg.style.color = "#2c3e50";
+                createConfetti();
+                
+                // Celebration animation
+                document.querySelector('.box').style.animation = 'none';
+                setTimeout(() => {
+                    document.querySelector('.box').style.animation = 'float 3s ease-in-out infinite';
+                }, 100);
+            } else {
+                msg.innerHTML = "❌😢 ACCESS DENIED! 😢❌<br>💪 TRY AGAIN! 💪";
+                msg.style.background = "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)";
+                msg.style.color = "white";
+            }
+        }
+
+        function clearAll() {
+            if(confirm("Clear ALL saved users?")) {
+                users = [];
+                localStorage.removeItem('multiUsers');
+                document.getElementById('user').value = '';
+                document.getElementById('pass').value = '';
+                document.getElementById('savedMsg').innerHTML = "🗑️ All users cleared!";
+                updateDisplay();
+                
+                // Flash effect
+                document.body.style.opacity = '0.5';
+                setTimeout(() => document.body.style.opacity = '1', 200);
+            }
+        }
+
+        // Auto-save on input change
+        document.getElementById('user').addEventListener('input', autoSave);
+        document.getElementById('pass').addEventListener('input', autoSave);
+
+        // Initialize
+        updateDisplay();
+
+        // Add floating emojis
+        setInterval(() => {
+            let emojis = ['✨', '⭐', '🔥', '💫', '⚡', '👥'];
+            let emoji = document.createElement('div');
+            emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.position = 'fixed';
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.top = '-20px';
+            emoji.style.fontSize = '30px';
+            emoji.style.animation = 'fall 3s linear forwards';
+            emoji.style.pointerEvents = 'none';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 3000);
+        }, 500);
+    </script>
+</body>
+</html>
